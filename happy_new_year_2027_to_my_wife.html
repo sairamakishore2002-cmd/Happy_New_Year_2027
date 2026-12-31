@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — To My Dearest Wife</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, Lora, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0a0e27',
+            plum: '#1a1033',
+            champagne: '#f5d08a',
+            rosegold: '#e8a0bf',
+            ivory: '#faf6f0',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            lora: ['"Lora"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base background gradient */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(ellipse at top, #1b1338 0%, #0f112e 45%, #070a1d 100%);
+      color: #faf6f0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fullscreen Fireworks & Starry Sky Canvas */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle animated gold shimmer on hero title */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        #e8a0bf 0%,
+        #f5d08a 25%,
+        #fff5dc 50%,
+        #f5d08a 75%,
+        #e8a0bf 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(245, 208, 138, 0.28));
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: 220% center;
+      }
+    }
+
+    /* Frosted Glassmorphic Card */
+    .glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(26, 16, 51, 0.62) 0%,
+        rgba(10, 14, 39, 0.72) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 208, 138, 0.26);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 245, 220, 0.14);
+    }
+
+    /* Floating gold dust particles */
+    .floating-particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 208, 138, 0.95) 0%, rgba(232, 160, 191, 0) 70%);
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(20px) scale(0.7);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-120px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle pulse glow for primary CTA */
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d08a 0%, #e8a0bf 100%);
+      color: #0a0e27;
+      box-shadow: 0 8px 28px rgba(245, 208, 138, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(245, 208, 138, 0.45);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Ambient Bokeh Orbs & Floating Love Symbols Layer */
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.22;
+      pointer-events: none;
+      animation: bokehDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes bokehDrift {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(30px, -25px) scale(1.12);
+      }
+    }
+
+    .floating-love-symbol {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      animation: driftLove linear infinite;
+      filter: drop-shadow(0 0 10px rgba(232, 160, 191, 0.45));
+    }
+
+    @keyframes driftLove {
+      0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.75);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.42;
+      }
+      50% {
+        transform: translateY(50vh) translateX(22px) rotate(12deg) scale(1);
+        opacity: 0.35;
+      }
+      88% {
+        opacity: 0.32;
+      }
+      100% {
+        transform: translateY(-12vh) translateX(-18px) rotate(-10deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* Romantic Photo Frame Styling */
+    .photo-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 208, 138, 0.55);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(232, 160, 191, 0.22);
+    }
+
+    /* Rotate 21985.png -90deg cleanly inside its frame so the couple is upright */
+    .photo-rotate-ccw {
+      transform: rotate(-90deg) scale(1.48);
+      transform-origin: center center;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-card:hover .photo-rotate-ccw {
+      transform: rotate(-90deg) scale(1.55);
+    }
+
+    .photo-zoom {
+      transition: transform 0.5s ease;
+    }
+
+    .photo-card:hover .photo-zoom {
+      transform: scale(1.06);
+    }
+
+    /* Lightbox rotated image container */
+    .lightbox-rotated {
+      max-width: 72vh;
+      max-height: 82vw;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e27;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(245, 208, 138, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 208, 138, 0.5);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/30 selection:text-ivory">
+  <!-- Soft Twilight Bokeh Orbs -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="bokeh-orb w-72 h-72 bg-rosegold -top-12 -left-16" style="animation-delay: 0s;"></div>
+    <div class="bokeh-orb w-80 h-80 bg-champagne top-1/3 -right-20" style="animation-delay: -5s;"></div>
+    <div class="bokeh-orb w-72 h-72 bg-rose-500 bottom-10 left-1/4" style="animation-delay: -10s;"></div>
+  </div>
+
+  <!-- Ambient Floating Love Symbols (Hearts & Infinity Motifs) -->
+  <div id="ambientLoveLayer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Interactive Starry Sky, Fireworks, Confetti & Heart Bursts Canvas -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 flex flex-col items-center px-4 sm:px-6 lg:px-8 pb-24">
+    <!-- Subtle Hint Banner -->
+    <div class="w-full max-w-4xl pt-6 flex justify-center">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-champagne/20 text-xs sm:text-sm text-ivory/75 backdrop-blur-md"
+      >
+        <span class="inline-block w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+        <span>Tap or click anywhere in the sky to launch a firework</span>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section
+      class="relative w-full max-w-4xl min-h-[82vh] flex flex-col items-center justify-center text-center py-12 sm:py-16"
+    >
+      <!-- Floating Gold Dust Container -->
+      <div id="heroParticles" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Romantic Subtitle -->
+      <p
+        class="font-serif italic text-rosegold text-lg sm:text-2xl tracking-wide mb-3 drop-shadow flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-rosegold/90 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <span>To My Dearest Wife<span id="wifeNameHero">, Bangaram</span></span>
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-rosegold/90 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </p>
+
+      <!-- Glowing Animated Title -->
+      <div class="relative inline-flex items-center justify-center">
+        <span class="hidden sm:inline-block text-champagne/80 text-2xl mr-3 animate-pulse" aria-hidden="true">✦</span>
+        <h1
+          class="font-script gold-shimmer text-6xl sm:text-8xl md:text-9xl leading-tight py-2 select-none"
+        >
+          Happy New Year 2027
+        </h1>
+        <span class="hidden sm:inline-block text-champagne/80 text-2xl ml-3 animate-pulse" aria-hidden="true">✦</span>
+      </div>
+
+      <p
+        class="mt-4 max-w-xl text-ivory/80 font-lora text-base sm:text-lg leading-relaxed"
+      >
+        Every midnight with you feels like magic. Here’s to another year of love,
+        laughter, and a lifetime of memories side by side.
+      </p>
+
+      <!-- Live Countdown Timer to Jan 1, 2027 00:00:00 -->
+      <div class="mt-10 w-full max-w-xl">
+        <div
+          id="countdownContainer"
+          class="glass-card rounded-3xl p-5 sm:p-7 transition-all duration-500"
+        >
+          <p
+            id="countdownLabel"
+            class="text-xs sm:text-sm uppercase tracking-[0.25em] text-champagne/85 mb-4 font-medium"
+          >
+            Counting Down to Our 2027
+          </p>
+
+          <!-- Countdown Grid -->
+          <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4">
+            <div class="rounded-2xl bg-white/5 border border-champagne/15 py-3 sm:py-4 px-2">
+              <div id="days" class="font-serif text-2xl sm:text-4xl font-semibold text-champagne">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/65 mt-1">Days</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-champagne/15 py-3 sm:py-4 px-2">
+              <div id="hours" class="font-serif text-2xl sm:text-4xl font-semibold text-champagne">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/65 mt-1">Hours</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-champagne/15 py-3 sm:py-4 px-2">
+              <div id="minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-champagne">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/65 mt-1">Mins</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-champagne/15 py-3 sm:py-4 px-2">
+              <div id="seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-rosegold">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/65 mt-1">Secs</div>
+            </div>
+          </div>
+
+          <!-- Celebration Message (shown automatically when 2027 arrives) -->
+          <div id="celebrationMessage" class="hidden py-3">
+            <p class="font-script text-4xl sm:text-5xl text-champagne drop-shadow">
+              Happy 2027, My Love!
+            </p>
+            <p class="text-sm sm:text-base text-rosegold/90 mt-2 font-lora italic">
+              The new year is here, and my favorite place is still right next to you.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Launch Celebration Button -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <button
+          id="launchCelebrationBtn"
+          type="button"
+          class="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base tracking-wide cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <span>Launch Celebration</span>
+        </button>
+
+        <a
+          href="#our-moments"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-rosegold/35 bg-white/5 hover:bg-white/10 text-ivory/90 text-sm sm:text-base transition"
+        >
+          <span>Our Moments</span>
+          <svg class="w-4 h-4 text-rosegold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </a>
+
+        <a
+          href="#love-letter"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-champagne/30 bg-white/5 hover:bg-white/10 text-ivory/90 text-sm sm:text-base transition"
+        >
+          <span>Read My Letter</span>
+          <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- COUPLE'S PHOTO GALLERY: OUR BEST MOMENTS IN 2026 -->
+    <section id="our-moments" class="w-full max-w-5xl my-8 sm:my-14 scroll-mt-10">
+      <div class="text-center mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.25em] text-rosegold/90 mb-2">
+          <span>✦</span>
+          <span>Us in 2026</span>
+          <span>✦</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-champagne drop-shadow">
+          Our Best Moments Together
+        </h2>
+        <p class="mt-2 text-ivory/70 font-lora italic text-sm sm:text-base">
+          Tap any memory to view it up close
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Photo 1: 21985.png (rotated upright) -->
+        <button
+          type="button"
+          class="photo-card glass-card group relative rounded-3xl p-3 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-champagne/60"
+          data-lightbox-src="21985.png"
+          data-lightbox-caption="Every drive with you is my favorite journey"
+          data-lightbox-rotate="true"
+        >
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-midnight/80">
+            <img
+              src="21985.png"
+              alt="Us smiling together on a drive"
+              onerror="this.onerror=null; this.classList.remove('photo-rotate-ccw'); this.src='https://placehold.co/600x750/1a1033/f5d08a?text=21985.png';"
+              class="photo-rotate-ccw w-full h-full object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent opacity-70 group-hover:opacity-50 transition"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-midnight/60 backdrop-blur-md border border-champagne/30 flex items-center justify-center text-rosegold">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between">
+            <span class="font-lora italic text-sm text-ivory/90">Side by side, always</span>
+            <span class="text-champagne/80 text-xs">✦</span>
+          </div>
+        </button>
+
+        <!-- Photo 2: 21986.png -->
+        <button
+          type="button"
+          class="photo-card glass-card group relative rounded-3xl p-3 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-champagne/60"
+          data-lightbox-src="21986.png"
+          data-lightbox-caption="My favorite smile in the whole world"
+          data-lightbox-rotate="false"
+        >
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-midnight/80">
+            <img
+              src="21986.png"
+              alt="Close-up smiling together"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x750/1a1033/f5d08a?text=21986.png';"
+              class="photo-zoom w-full h-full object-cover object-top"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent opacity-70 group-hover:opacity-50 transition"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-midnight/60 backdrop-blur-md border border-champagne/30 flex items-center justify-center text-rosegold">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between">
+            <span class="font-lora italic text-sm text-ivory/90">My happiest place</span>
+            <span class="text-champagne/80 text-xs">✦</span>
+          </div>
+        </button>
+
+        <!-- Photo 3: 21987.png -->
+        <button
+          type="button"
+          class="photo-card glass-card group relative rounded-3xl p-3 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-champagne/60"
+          data-lightbox-src="21987.png"
+          data-lightbox-caption="Forever grateful for every moment with you"
+          data-lightbox-rotate="false"
+        >
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-midnight/80">
+            <img
+              src="21987.png"
+              alt="Smiling together in 2026"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x750/1a1033/f5d08a?text=21987.png';"
+              class="photo-zoom w-full h-full object-cover object-top"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent opacity-70 group-hover:opacity-50 transition"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-midnight/60 backdrop-blur-md border border-champagne/30 flex items-center justify-center text-rosegold">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between">
+            <span class="font-lora italic text-sm text-ivory/90">Forever &amp; always</span>
+            <span class="text-champagne/80 text-xs">✦</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- HEARTFELT LOVE LETTER CARD -->
+    <section id="love-letter" class="w-full max-w-3xl my-10 sm:my-16 scroll-mt-10">
+      <article class="glass-card relative rounded-3xl p-7 sm:p-12 overflow-hidden">
+        <!-- Decorative Corner Accents -->
+        <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-champagne/40 rounded-tl-xl pointer-events-none"></div>
+        <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-champagne/40 rounded-tr-xl pointer-events-none"></div>
+        <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-champagne/40 rounded-bl-xl pointer-events-none"></div>
+        <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-champagne/40 rounded-br-xl pointer-events-none"></div>
+
+        <!-- Wax Seal / Heart Emblem -->
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-champagne/50"></span>
+          <div
+            class="w-12 h-12 rounded-full bg-gradient-to-br from-champagne/25 to-rosegold/25 border border-champagne/40 flex items-center justify-center shadow-lg"
+          >
+            <svg class="w-6 h-6 text-rosegold" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-champagne/50"></span>
+        </div>
+
+        <h2 class="font-serif text-center text-2xl sm:text-3xl text-champagne mb-6">
+          A Letter for You as 2027 Begins
+        </h2>
+
+        <!-- Greeting -->
+        <p class="font-serif italic text-lg sm:text-xl text-rosegold mb-5">
+          My Dearest <span id="letterWifeName">Bangaram</span>,
+        </p>
+
+        <!-- Letter Body -->
+        <div
+          id="letterBody"
+          class="font-lora text-ivory/90 text-lg sm:text-xl leading-relaxed space-y-4 whitespace-pre-line"
+        ></div>
+
+        <!-- Signature -->
+        <div class="mt-8 pt-6 border-t border-champagne/15 flex flex-col items-end">
+          <p class="font-lora italic text-ivory/75 text-sm sm:text-base">Forever and always yours,</p>
+          <p id="letterHusbandName" class="font-script text-4xl sm:text-5xl text-champagne mt-1">
+            Your Husband
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-ivory/50 text-xs sm:text-sm font-lora">
+      <p>Made with all my heart for 2027 &amp; every year after.</p>
+    </footer>
+  </main>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div
+    id="photoLightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged couple photo"
+  >
+    <button
+      id="closeLightboxBtn"
+      type="button"
+      aria-label="Close photo"
+      class="absolute top-5 right-5 z-10 w-11 h-11 rounded-full glass-card flex items-center justify-center text-ivory hover:text-champagne transition cursor-pointer"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="relative flex flex-col items-center justify-center max-w-4xl w-full">
+      <div class="flex items-center justify-center overflow-hidden rounded-2xl p-2">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Enlarged memory"
+          class="max-h-[78vh] max-w-[90vw] rounded-2xl shadow-2xl border border-champagne/30 object-contain"
+        />
+      </div>
+      <p id="lightboxCaption" class="mt-4 font-lora italic text-champagne/95 text-base sm:text-lg text-center"></p>
+    </div>
+  </div>
+
+  <!-- SUBTLE CUSTOMIZATION BUTTON (Bottom-Right) -->
+  <button
+    id="openEditModalBtn"
+    type="button"
+    title="Customize names & love letter"
+    aria-label="Customize names and love letter"
+    class="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full glass-card flex items-center justify-center text-champagne hover:text-ivory hover:scale-105 transition-all cursor-pointer shadow-xl"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 7.125L16.875 4.5" />
+    </svg>
+  </button>
+
+  <!-- CUSTOMIZATION MODAL -->
+  <div
+    id="editModal"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl text-champagne">
+          Personalize Your Wish
+        </h3>
+        <button
+          id="closeEditModalBtn"
+          type="button"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-ivory/80 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="customizeForm" class="space-y-4">
+        <div>
+          <label for="inputWifeName" class="block text-xs uppercase tracking-wider text-champagne/85 mb-1.5">
+            Her Name
+          </label>
+          <input
+            id="inputWifeName"
+            type="text"
+            placeholder="e.g., Priya, Sarah, My Love"
+            class="w-full rounded-xl bg-white/5 border border-champagne/25 px-4 py-2.5 text-ivory placeholder-ivory/40 focus:outline-none focus:border-champagne transition"
+          />
+        </div>
+
+        <div>
+          <label for="inputHusbandName" class="block text-xs uppercase tracking-wider text-champagne/85 mb-1.5">
+            Your Name
+          </label>
+          <input
+            id="inputHusbandName"
+            type="text"
+            placeholder="e.g., Arjun, David, Your Husband"
+            class="w-full rounded-xl bg-white/5 border border-champagne/25 px-4 py-2.5 text-ivory placeholder-ivory/40 focus:outline-none focus:border-champagne transition"
+          />
+        </div>
+
+        <div>
+          <label for="inputLetterBody" class="block text-xs uppercase tracking-wider text-champagne/85 mb-1.5">
+            Love Letter Message
+          </label>
+          <textarea
+            id="inputLetterBody"
+            rows="6"
+            class="w-full rounded-xl bg-white/5 border border-champagne/25 px-4 py-3 text-ivory placeholder-ivory/40 focus:outline-none focus:border-champagne transition font-lora text-sm leading-relaxed"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            id="resetDefaultsBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-rosegold/35 text-rosegold hover:bg-rosegold/10 text-sm transition cursor-pointer"
+          >
+            Reset to Default
+          </button>
+
+          <button
+            type="submit"
+            class="btn-gold px-6 py-2.5 rounded-xl font-semibold text-sm cursor-pointer"
+          >
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-20 right-5 z-50 px-4 py-2.5 rounded-xl glass-card text-champagne text-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Saved!
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DEFAULT CONTENT & LOCALSTORAGE CUSTOMIZATION
+    ========================================================================= */
+    const STORAGE_KEY = 'ny2027_bangaram_wish_custom_v3';
+
+    const DEFAULTS = {
+      wifeName: 'Bangaram',
+      husbandName: 'Your Husband',
+      letterBody:
+        `2026 is the best year of my life as I spent the whole with you.\n` +
+        `Hoping many more best years and moments with you.`,
+    };
+
+    function loadCustomData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULTS };
+        const parsed = JSON.parse(raw);
+        return {
+          wifeName: parsed.wifeName?.trim() || DEFAULTS.wifeName,
+          husbandName: parsed.husbandName?.trim() || DEFAULTS.husbandName,
+          letterBody: parsed.letterBody?.trim() || DEFAULTS.letterBody,
+        };
+      } catch {
+        return { ...DEFAULTS };
+      }
+    }
+
+    function applyCustomData(data) {
+      const wifeNameHero = document.getElementById('wifeNameHero');
+      const letterWifeName = document.getElementById('letterWifeName');
+      const letterHusbandName = document.getElementById('letterHusbandName');
+      const letterBody = document.getElementById('letterBody');
+
+      if (data.wifeName && data.wifeName.toLowerCase() !== 'love') {
+        wifeNameHero.textContent = `, ${data.wifeName}`;
+      } else {
+        wifeNameHero.textContent = '';
+      }
+
+      letterWifeName.textContent = data.wifeName;
+      letterHusbandName.textContent = data.husbandName;
+      letterBody.textContent = data.letterBody;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    /* =========================================================================
+       2. LIVE COUNTDOWN TIMER TO JANUARY 1, 2027
+    ========================================================================= */
+    const TARGET_DATE = new Date('2027-01-01T00:00:00').getTime();
+    let hasCelebratedMidnight = false;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = TARGET_DATE - now;
+
+      const countdownGrid = document.getElementById('countdownGrid');
+      const countdownLabel = document.getElementById('countdownLabel');
+      const celebrationMessage = document.getElementById('celebrationMessage');
+
+      if (diff <= 0) {
+        if (countdownGrid) countdownGrid.classList.add('hidden');
+        if (countdownLabel) countdownLabel.classList.add('hidden');
+        if (celebrationMessage) celebrationMessage.classList.remove('hidden');
+
+        if (!hasCelebratedMidnight) {
+          hasCelebratedMidnight = true;
+          if (typeof launchGrandCelebration === 'function') {
+            launchGrandCelebration();
+          }
+        }
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    /* =========================================================================
+       4. FLOATING GOLD HERO PARTICLES & AMBIENT LOVE SYMBOLS
+    ========================================================================= */
+    function createHeroParticles() {
+      const container = document.getElementById('heroParticles');
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'floating-particle';
+        const size = Math.random() * 6 + 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${55 + Math.random() * 45}%`;
+        dot.style.animationDuration = `${6 + Math.random() * 7}s`;
+        dot.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    function createAmbientLoveSymbols() {
+      const layer = document.getElementById('ambientLoveLayer');
+      const symbols = [
+        // Glowing Heart SVG
+        `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+        // Infinity Love Motif SVG
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-full h-full"><path stroke-linecap="round" stroke-linejoin="round" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`,
+        // 4-Point Celebration Sparkle SVG
+        `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>`,
+      ];
+      const colors = ['#e8a0bf', '#f5d08a', '#fb7185', '#f9a8d4'];
+      const total = 18;
+
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-love-symbol';
+        const size = Math.random() * 18 + 14;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.color = colors[i % colors.length];
+        el.style.animationDuration = `${14 + Math.random() * 12}s`;
+        el.style.animationDelay = `${-Math.random() * 20}s`;
+        // Mostly hearts, with occasional infinity & sparkle motifs
+        const svgIdx = i % 5 === 0 ? 1 : i % 4 === 0 ? 2 : 0;
+        el.innerHTML = symbols[svgIdx];
+        layer.appendChild(el);
+      }
+    }
+
+    /* =========================================================================
+       5. INTERACTIVE FIREWORKS, HEART BURSTS, CONFETTI & STARRY NIGHT CANVAS
+    ========================================================================= */
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let stars = [];
+    let rockets = [];
+    let particles = [];
+    let floatingHearts = [];
+    let confettiPieces = [];
+
+    // Romantic champagne gold, rose gold, ruby, and warm ivory palette
+    const FIREWORK_COLORS = [
+      '#f5d08a', // champagne gold
+      '#ffe8b3', // warm light gold
+      '#e8a0bf', // rose gold
+      '#f7c5d8', // soft blush
+      '#fb7185', // warm ruby rose
+      '#faf6f0', // warm ivory
+    ];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initStars();
+      initConfetti();
+    }
+
+    function initStars() {
+      const starCount = Math.min(Math.floor((width * height) / 9000), 160);
+      stars = [];
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.4 + 0.35,
+          alpha: Math.random() * 0.7 + 0.2,
+          twinkleSpeed: Math.random() * 0.015 + 0.004,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function initConfetti() {
+      const count = Math.min(Math.floor(width / 38), 32);
+      confettiPieces = [];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 4 + 2.5,
+          speedY: Math.random() * 0.55 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.35,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.04,
+          color: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)],
+          alpha: Math.random() * 0.45 + 0.2,
+        });
+      }
+    }
+
+    function drawCanvasHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = Math.max(alpha, 0);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.25, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.25, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    class RisingHeart {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 14 + 10;
+        this.vx = (Math.random() - 0.5) * 1.4;
+        this.vy = -(Math.random() * 2.2 + 1.4);
+        this.alpha = 0.9;
+        this.decay = Math.random() * 0.008 + 0.006;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.color = ['#e8a0bf', '#fb7185', '#f5d08a', '#f9a8d4'][Math.floor(Math.random() * 4)];
+      }
+
+      update() {
+        this.wobble += 0.05;
+        this.x += this.vx + Math.sin(this.wobble) * 0.45;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        drawCanvasHeart(this.x, this.y, this.size, this.color, this.alpha);
+      }
+    }
+
+    class FireworkParticle {
+      constructor(x, y, color, vx, vy, decay) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.vx = vx;
+        this.vy = vy;
+        this.alpha = 1;
+        this.decay = decay || Math.random() * 0.013 + 0.011;
+        this.gravity = 0.036;
+        this.friction = 0.975;
+        this.radius = Math.random() * 2 + 1;
+        this.trail = [];
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 5) this.trail.shift();
+
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+
+        // Soft glowing trail
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha * 0.45, 0);
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.radius * 0.85;
+        ctx.beginPath();
+        if (this.trail.length > 0) {
+          ctx.moveTo(this.trail[0].x, this.trail[0].y);
+          for (let i = 1; i < this.trail.length; i++) {
+            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+          }
+          ctx.lineTo(this.x, this.y);
+        }
+        ctx.stroke();
+
+        // Bright spark head
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class Rocket {
+      constructor(startX, targetX, targetY, isHeart = false) {
+        this.x = startX;
+        this.y = height + 10;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.isHeart = isHeart;
+        const dx = targetX - this.x;
+        const dy = targetY - this.y;
+        const dist = Math.hypot(dx, dy);
+        const speed = Math.min(Math.max(dist / 36, 7), 13);
+        this.vx = (dx / dist) * speed;
+        this.vy = (dy / dist) * speed;
+        this.color = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+        this.exploded = false;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Check if reached near target
+        const distToTarget = Math.hypot(this.targetX - this.x, this.targetY - this.y);
+        if (distToTarget < 14 || this.y <= this.targetY) {
+          this.exploded = true;
+          if (this.isHeart) {
+            createHeartBurst(this.x, this.y);
+          } else {
+            createBurst(this.x, this.y, this.color);
+          }
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.fillStyle = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createBurst(x, y, primaryColor) {
+      const secondaryColor =
+        FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+      const count = 42 + Math.floor(Math.random() * 24);
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+        const speed = Math.random() * 4.2 + 1.4;
+        const color = Math.random() > 0.35 ? primaryColor : secondaryColor;
+        particles.push(
+          new FireworkParticle(x, y, color, Math.cos(angle) * speed, Math.sin(angle) * speed)
+        );
+      }
+    }
+
+    function createHeartBurst(x, y) {
+      const count = 44;
+      const heartColors = ['#fb7185', '#e8a0bf', '#f5d08a'];
+      const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+      for (let i = 0; i < count; i++) {
+        const t = (Math.PI * 2 * i) / count;
+        // Parametric heart curve
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const scale = 0.22 + Math.random() * 0.04;
+        particles.push(new FireworkParticle(x, y, color, hx * scale, hy * scale, 0.012));
+      }
+    }
+
+    function spawnCelebrationHearts(count = 16) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const x = width * (0.1 + Math.random() * 0.8);
+          const y = height * (0.75 + Math.random() * 0.25);
+          floatingHearts.push(new RisingHeart(x, y));
+        }, i * 85);
+      }
+    }
+
+    function launchFireworkAt(x, y, forceHeart = false) {
+      const startX = x + (Math.random() - 0.5) * 120;
+      const isHeart = forceHeart || Math.random() < 0.32;
+      rockets.push(new Rocket(startX, x, y, isHeart));
+    }
+
+    function launchRandomFirework(forceHeart = false) {
+      const x = width * (0.15 + Math.random() * 0.7);
+      const y = height * (0.12 + Math.random() * 0.38);
+      launchFireworkAt(x, y, forceHeart);
+    }
+
+    function launchGrandCelebration() {
+      const burstCount = 8;
+      for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => {
+          // Alternate heart-shaped and regular celebration bursts
+          launchRandomFirework(i % 2 === 1);
+        }, i * 230);
+      }
+      spawnCelebrationHearts(22);
+    }
+
+    let lastAutoLaunch = 0;
+
+    function animateSky(timestamp) {
+      // Clear canvas transparently so the rich CSS gradient shines through
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw twinkling stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.phase += s.twinkleSpeed;
+        const twinkle = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(250, 246, 240, ${twinkle.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw drifting celebratory confetti sparkles
+      for (let i = 0; i < confettiPieces.length; i++) {
+        const c = confettiPieces[i];
+        c.y += c.speedY;
+        c.x += c.speedX;
+        c.angle += c.spin;
+        if (c.y > height + 10) {
+          c.y = -10;
+          c.x = Math.random() * width;
+        }
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+        ctx.globalAlpha = c.alpha;
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+        ctx.restore();
+      }
+
+      // Gentle ambient fireworks every ~3.2 seconds
+      if (timestamp - lastAutoLaunch > 3200) {
+        lastAutoLaunch = timestamp;
+        if (particles.length < 280) {
+          launchRandomFirework();
+        }
+      }
+
+      // Update & draw rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        rockets[i].update();
+        rockets[i].draw();
+        if (rockets[i].exploded) {
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update & draw burst particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      // Update & draw rising celebration hearts
+      for (let i = floatingHearts.length - 1; i >= 0; i--) {
+        floatingHearts[i].update();
+        floatingHearts[i].draw();
+        if (floatingHearts[i].alpha <= 0) {
+          floatingHearts.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    /* =========================================================================
+       6. EVENT LISTENERS & INITIALIZATION
+    ========================================================================= */
+    window.onload = function () {
+      // Apply saved or default names & love letter
+      const initialData = loadCustomData();
+      applyCustomData(initialData);
+
+      // Render floating hero dust & ambient love symbols
+      createHeroParticles();
+      createAmbientLoveSymbols();
+
+      // Start countdown
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Initialize responsive canvas & start animation loop
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(animateSky);
+
+      // Launch a welcoming heart firework shortly after load
+      setTimeout(() => launchRandomFirework(true), 700);
+
+      // Click / tap anywhere on the page to launch a firework + a floating heart
+      document.addEventListener('click', (e) => {
+        // Ignore clicks inside buttons, links, inputs, or modals
+        if (
+          e.target.closest('button') ||
+          e.target.closest('a') ||
+          e.target.closest('input') ||
+          e.target.closest('textarea') ||
+          e.target.closest('#editModal') ||
+          e.target.closest('#photoLightbox')
+        ) {
+          return;
+        }
+        launchFireworkAt(e.clientX, e.clientY);
+        floatingHearts.push(new RisingHeart(e.clientX, e.clientY));
+      });
+
+      // Launch Celebration button
+      document.getElementById('launchCelebrationBtn').addEventListener('click', () => {
+        launchGrandCelebration();
+      });
+
+      // Photo Lightbox Controls
+      const lightbox = document.getElementById('photoLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function openLightbox(src, caption, shouldRotate) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        if (shouldRotate) {
+          lightboxImg.style.transform = 'rotate(-90deg)';
+          lightboxImg.classList.add('lightbox-rotated');
+        } else {
+          lightboxImg.style.transform = 'none';
+          lightboxImg.classList.remove('lightbox-rotated');
+        }
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-lightbox-src]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const imgEl = card.querySelector('img');
+          const src = imgEl ? imgEl.src : card.getAttribute('data-lightbox-src');
+          const caption = card.getAttribute('data-lightbox-caption');
+          const isFallback = src.includes('placehold.co');
+          const shouldRotate = !isFallback && card.getAttribute('data-lightbox-rotate') === 'true';
+          openLightbox(src, caption, shouldRotate);
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      // Customization Modal Controls
+      const modal = document.getElementById('editModal');
+      const openBtn = document.getElementById('openEditModalBtn');
+      const closeBtn = document.getElementById('closeEditModalBtn');
+      const form = document.getElementById('customizeForm');
+      const resetBtn = document.getElementById('resetDefaultsBtn');
+
+      const inputWife = document.getElementById('inputWifeName');
+      const inputHusband = document.getElementById('inputHusbandName');
+      const inputLetter = document.getElementById('inputLetterBody');
+
+      function openModal() {
+        const current = loadCustomData();
+        inputWife.value = current.wifeName;
+        inputHusband.value = current.husbandName;
+        inputLetter.value = current.letterBody;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const updated = {
+          wifeName: inputWife.value.trim() || DEFAULTS.wifeName,
+          husbandName: inputHusband.value.trim() || DEFAULTS.husbandName,
+          letterBody: inputLetter.value.trim() || DEFAULTS.letterBody,
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch {
+          // Gracefully ignore storage quota errors
+        }
+        applyCustomData(updated);
+        closeModal();
+        showToast('Your personalized wish is saved!');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // Ignore
+        }
+        applyCustomData(DEFAULTS);
+        inputWife.value = DEFAULTS.wifeName;
+        inputHusband.value = DEFAULTS.husbandName;
+        inputLetter.value = DEFAULTS.letterBody;
+        showToast('Reset to default letter');
+      });
+    };
+  </script>
+</body>
+</html>
